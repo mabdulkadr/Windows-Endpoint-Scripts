@@ -1,10 +1,8 @@
 <div align="center">
 
-# Windows-Endpoint-Scripts
+# 🛠️ Windows-Endpoint-Scripts
 
 **PowerShell scripts for Windows endpoint management and maintenance**
-
-مجموعة سكربتات PowerShell لإدارة وصيانة أجهزة Windows: النظام والشبكة وGroup Policy والأمان والتقارير.
 
 [![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](https://learn.microsoft.com/en-us/powershell/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0F172A?style=for-the-badge)](https://www.microsoft.com/windows)
@@ -13,11 +11,11 @@
 
 </div>
 
-## Overview
+## 📋 Overview
 
 Windows-Endpoint-Scripts is an enterprise Windows administration toolkit with 70 PowerShell tools in 9 categories, stored under `Windows-Scripts/`. Each script lives in its own folder with a dedicated README.md, which keeps documentation and deployment isolated. Built for helpdesk, endpoint management, and IT operations teams managing Intune / SCCM / Active Directory / M365 fleets.
 
-## Features
+## ✨ Features
 
 - Nine categories: System-Maintenance (19), Endpoint-Management (8), GroupPolicy (6), Network (8), Identity-Access (4), Reporting-Inventory (10), Security-Compliance (7), Software-Deployment (3), Utilities-Tools (5).
 - Each of the 70 tools lives in `Windows-Scripts/<Category>/<ScriptName>/` with a `README.md`.
@@ -25,7 +23,7 @@ Windows-Endpoint-Scripts is an enterprise Windows administration toolkit with 70
 - The tools run from the command line on PowerShell 5.1 with no GUI dependencies, and STA is not required.
 - Exit codes are 0/1/2, and the tools support the SYSTEM context for Intune.
 
-## Requirements
+## ⚙️ Requirements
 
 | Item | Requirement |
 | --- | --- |
@@ -34,13 +32,13 @@ Windows-Endpoint-Scripts is an enterprise Windows administration toolkit with 70
 | Permissions | Standard user for inventory/reporting; Administrator for system/GPO/firewall/deployment |
 | Modules | `ActiveDirectory` (AD tools), `Microsoft.Graph` (M365 report); see per-script README |
 
-## Installation
+## 🚀 Installation
 
 ```powershell
 git clone https://github.com/mabdulkadr/Windows-Endpoint-Scripts.git
 ```
 
-## Usage
+## 💻 Usage
 
 Run a single tool from its folder under `Windows-Scripts/`:
 
@@ -66,12 +64,12 @@ Get-Help .\Windows-Scripts\System-Maintenance\Clear-TempCache\Clear-TempCache.ps
 Get-Content .\Windows-Scripts\Network\Clear-DnsCache\README.md
 ```
 
-## Examples
+## 📝 Examples
 
 - **Preview a bulk change:** run `New-LocalUserBulk.ps1 -CsvPath ".\users.csv" -WhatIf` to validate a user import before creating any account.
 - **Check connectivity:** run `Test-NetworkLatency.ps1 -Target "8.8.8.8"` (public DNS target; pass `-Target` to use your own gateway or server).
 
-## Index
+## 📚 Index
 
 | Category | Tools | Path |
 | --- | ---: | --- |
@@ -176,37 +174,37 @@ Windows-Endpoint-Scripts/
 
 Rule: every script folder contains exactly `<ScriptName>.ps1` + `README.md` (+ bundled assets where needed). No loose files at category level.
 
-## Safety
+## 🛡️ Safety
 
 - Test with `-WhatIf` in a staging OU before production.
 - Per-script README documents parameters, exit codes, and bundled assets.
 - Sysmon deployment requires reboot to activate driver.
 - `Invoke-RunAsAdmin` launches commands elevated only through the Windows UAC consent prompt — see its README's Safety notes.
 
-## Logging & Exit Codes
+## 📊 Logging & Exit Codes
 
 - Exit codes are `0 = success / 1 = failure / 2 = script error` across the toolkit.
 - Logs are written under `C:\ProgramData\WindowsScripts\Logs\` (per-script details in each README).
 
-## Changelog
+## 📜 Changelog
 
 See [CHANGELOG.md](CHANGELOG.md). Latest: `Invoke-SCCMActions.ps1` PS 5.1 compatibility fix (removed the PS7-only `??` operator); README links corrected to the real `Windows-Scripts/` paths; documentation standardised (2026-12-29).
 
-## Contributing
+## 🤝 Contributing
 
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Report issues at [github.com/mabdulkadr/Windows-Endpoint-Scripts/issues](https://github.com/mabdulkadr/Windows-Endpoint-Scripts/issues).
 
-## License
+## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
 
-## Author
+## 👤 Author
 
 **Mohammad Abdelkader Omar** — [momar.tech](https://www.momar.tech/) · Tool page: [Windows Scripts on momar.tech](https://www.momar.tech/p/windows-scripts-tool.html) · GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 
 ---
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 This toolkit and every script it contains are provided as-is with no warranty of any kind. Test generated tools in a staging environment before deploying to production. The authors assume no liability for any damage or data loss resulting from their use.
 
