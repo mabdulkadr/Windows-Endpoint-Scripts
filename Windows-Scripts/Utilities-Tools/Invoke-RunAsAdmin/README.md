@@ -100,6 +100,14 @@ Get-Help .\Invoke-RunAsAdmin.ps1 -Examples
 
 ---
 
+# 🛡 Safety
+
+* This tool's single purpose is launching a command elevated. Elevation happens **only** through the Windows **UAC consent prompt** (`Start-Process -Verb RunAs`): nothing is elevated silently, and the user can decline the prompt, in which case nothing runs.
+* Only run commands you trust — an elevated command runs with full Administrator rights.
+* Use `-WhatIf` first to preview; the script never elevates itself or other scripts automatically at startup.
+
+---
+
 # 🛡 Operational Notes
 
 * Always test with `-WhatIf` first in a staging environment before production rollout.
@@ -111,8 +119,8 @@ Get-Help .\Invoke-RunAsAdmin.ps1 -Examples
 ---
 
 ## 👤 Author
-**Mohammad Abdelkader Omar**  
-GitHub: [@mabdulkadr](https://github.com/mabdulkadr)  
+**Mohammad Abdelkader Omar**
+GitHub: [@mabdulkadr](https://github.com/mabdulkadr)
 Website: [momar.tech](https://momar.tech)
 ## 📜 License
 
@@ -129,7 +137,7 @@ This skill and every script it generates are provided as-is with no warranty of 
 
 ⭐ **If this toolkit saves you time, star the repo — it helps others find it.**
 
-[Report an Issue](../../issues) · [momar.tech](https://momar.tech)
+[Report an Issue](https://github.com/mabdulkadr/Windows-Endpoint-Scripts/issues) · [momar.tech](https://momar.tech)
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mabdulkadrx)
 
