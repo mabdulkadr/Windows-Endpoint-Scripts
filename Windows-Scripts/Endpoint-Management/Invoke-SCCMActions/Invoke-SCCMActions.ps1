@@ -21,15 +21,18 @@
     Mohammad Abdelkader Omar
 
 .VERSION
-    2.1.0
+    2.1.1
 
 .CHANGELOG
+    2.1.1 (2026-12-29)
+    - Fixed: replaced the PowerShell 7-only null-coalescing operator (??) in the
+      inventory action display with a PS 5.1-compatible ContainsKey/if expression.
     2.1.0 (2026-08-30)
     - Improved output: tailored per-script results with Format-Table + JSON + verification (learned from Intune-Scripts/Clear-DnsClientCacheImmediate)
     2.0.0 - Self-contained canonical header
 
 .LASTUPDATE
-    2026-08-30
+    2026-12-29
 
 .EXAMPLE
     .\Invoke-SCCMActions.ps1
@@ -219,6 +222,8 @@ try {
         } | Format-List | Out-String | ForEach-Object { Write-Host $_ -ForegroundColor Cyan }
 
         Write-Host "  ── Client Actions (GUID → Friendly Name) ──" -ForegroundColor DarkGray
+        # The GUIDs below are Microsoft ConfigMgr client action schedule IDs
+        # (public Microsoft constants, identical on every ConfigMgr client - not tenant-specific).
         $actionMap = @{
             '{00000000-0000-0000-0000-000000000021}'='Machine Policy Retrieval & Evaluation'
             '{00000000-0000-0000-0000-000000000022}'='Discovery Data Collection'
@@ -232,7 +237,7 @@ try {
         if ($inv) {
             $rows = $inv | ForEach-Object {
                 [PSCustomObject]@{
-                    Action = $actionMap[$_.InventoryActionID] ?? $_.InventoryActionID
+                    Action = $(if ($actionMap.ContainsKey($_.InventoryActionID)) { $actionMap[$_.InventoryActionID] } else { $_.InventoryActionID })
                     LastRun = $_.LastCycleStartedDate
                     Version = $_.LastMajorReportVersion
                 }
@@ -271,5 +276,3 @@ catch {
     $script:Result.Error = @{ Message = $_.Exception.Message; Type = $_.Exception.GetType().FullName; StackTrace = $_.ScriptStackTrace }
         Finish-Script -ExitCode 2 -Message "Script execution error: $($_.Exception.Message)" -Level 'ERROR'
 }
-
-
