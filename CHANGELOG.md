@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `Get-WindowsHealthSnapshot` (Reporting-Inventory): read-only one-shot health snapshot of the local device — OS and build, disks, RAM, five most recent hotfixes, Critical/Error events from the last 7 days, and BitLocker state — returned as an object with an optional self-contained HTML report.
+
 ### Fixed
 
 - `Invoke-SCCMActions.ps1` (v2.1.1): replaced the PowerShell 7-only null-coalescing operator (`??`) in the inventory action display with a PS 5.1-compatible `ContainsKey`/if expression; the ConfigMgr action GUIDs are now commented as public Microsoft schedule IDs.

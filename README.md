@@ -13,12 +13,12 @@
 
 ## 📋 Overview
 
-Windows-Endpoint-Scripts is an enterprise Windows administration toolkit with 70 PowerShell tools in 9 categories, stored under `Windows-Scripts/`. Each script lives in its own folder with a dedicated README.md, which keeps documentation and deployment isolated. Built for helpdesk, endpoint management, and IT operations teams managing Intune / SCCM / Active Directory / M365 fleets.
+Windows-Endpoint-Scripts is an enterprise Windows administration toolkit with 71 PowerShell tools in 9 categories, stored under `Windows-Scripts/`. Each script lives in its own folder with a dedicated README.md, which keeps documentation and deployment isolated. Built for helpdesk, endpoint management, and IT operations teams managing Intune / SCCM / Active Directory / M365 fleets.
 
 ## ✨ Features
 
-- Nine categories: System-Maintenance (19), Endpoint-Management (8), GroupPolicy (6), Network (8), Identity-Access (4), Reporting-Inventory (10), Security-Compliance (7), Software-Deployment (3), Utilities-Tools (5).
-- Each of the 70 tools lives in `Windows-Scripts/<Category>/<ScriptName>/` with a `README.md`.
+- Nine categories: System-Maintenance (19), Endpoint-Management (8), GroupPolicy (6), Network (8), Identity-Access (4), Reporting-Inventory (11), Security-Compliance (7), Software-Deployment (3), Utilities-Tools (5).
+- Each of the 71 tools lives in `Windows-Scripts/<Category>/<ScriptName>/` with a `README.md`.
 - Names use Verb-Noun PascalCase with no spaces or double extensions.
 - The tools run from the command line on PowerShell 5.1 with no GUI dependencies, and STA is not required.
 - Exit codes are 0/1/2, and the tools support the SYSTEM context for Intune.
@@ -78,7 +78,7 @@ Get-Content .\Windows-Scripts\Network\Clear-DnsCache\README.md
 | GroupPolicy | 6 | [GroupPolicy](./Windows-Scripts/GroupPolicy/) |
 | Network | 8 | [Network](./Windows-Scripts/Network/) |
 | Identity-Access | 4 | [Identity-Access](./Windows-Scripts/Identity-Access/) |
-| Reporting-Inventory | 10 | [Reporting-Inventory](./Windows-Scripts/Reporting-Inventory/) |
+| Reporting-Inventory | 11 | [Reporting-Inventory](./Windows-Scripts/Reporting-Inventory/) |
 | Security-Compliance | 7 | [Security-Compliance](./Windows-Scripts/Security-Compliance/) |
 | Software-Deployment | 3 | [Software-Deployment](./Windows-Scripts/Software-Deployment/) |
 | Utilities-Tools | 5 | [Utilities-Tools](./Windows-Scripts/Utilities-Tools/) |
@@ -141,7 +141,7 @@ Windows-Endpoint-Scripts/
     |   |-- New-LocalUserBulk/
     |   |-- Repair-DomainTrust/
     |   `-- Repair-DomainTrustStandalone/
-    |-- Reporting-Inventory/            # 10 tools
+    |-- Reporting-Inventory/            # 11 tools
     |   |-- Export-InstalledApplications/
     |   |-- Get-BatteryHealth/
     |   |-- Get-BrowserExtensionInventory/
@@ -151,7 +151,8 @@ Windows-Endpoint-Scripts/
     |   |-- Get-LocalUsersAndGroups/
     |   |-- Get-PatchComplianceReport/
     |   |-- Get-StartupTasks/
-    |   `-- Get-SystemInventory/
+    |   |-- Get-SystemInventory/
+    |   `-- Get-WindowsHealthSnapshot/
     |-- Security-Compliance/            # 7 tools
     |   |-- Enable-BitLocker/
     |   |-- Get-BitLockerStatus/
